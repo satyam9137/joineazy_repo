@@ -6,10 +6,8 @@ A role-based full-stack app where **students form groups and confirm assignment 
 |---|---|
 | Frontend | React 18, Vite, Tailwind CSS, React Router, Recharts |
 | Backend | Node.js, Express, PostgreSQL (`pg`), Zod, JWT, bcrypt |
-| Infra | Docker + Docker Compose, Vercel/Netlify (web), Render (API + DB) |
 
-- **Live app:** `<add your Vercel/Netlify URL>`
-- **Demo video:** `<add link>`
+
 - **Demo logins** (seeded, password `password123`): student `aarav@joineazy.test`, professor `prof@joineazy.test`
 
 ---
@@ -59,17 +57,6 @@ The schema is created automatically every time the API boots, so `npm run migrat
 
 **Professor sign-up** requires the access code from `ADMIN_INVITE_CODE` (default `JOINEAZY-PROF`).
 
-## 3. Architecture
-
-```
-┌─────────────────────┐   HTTPS + JWT    ┌──────────────────────────┐        ┌──────────────┐
-│ React SPA (Vite)    │ ───────────────► │ Express API              │ ─────► │ PostgreSQL   │
-│ Vercel / Netlify    │ ◄─────────────── │ Render (Docker)          │ ◄───── │ (managed)    │
-│ Tailwind, Recharts  │      JSON        │ routes → services → pg   │  SQL   │ tables + view│
-└─────────────────────┘                  └──────────────────────────┘        └──────────────┘
-```
-
-**Request flow:** `fetch` (token from localStorage) → `helmet`/`cors`/rate limit → `requireAuth` (verifies JWT, loads user) → `requireRole` → Zod validation → route handler (SQL, transactions where several writes must succeed together) → JSON.
 
 ```
 backend/src
